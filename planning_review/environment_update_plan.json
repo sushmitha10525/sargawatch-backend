@@ -1,0 +1,1338 @@
+{
+  "project": "SargaWatch",
+  "step": "42",
+  "step_components": [
+    "42.1_LOCAL_DATE_DETECTION",
+    "42.2_SOURCE_LOCAL_COMPARISON",
+    "42.3_PIPELINE_READINESS"
+  ],
+  "generated_at_utc": "2026-10-24T15:58:09.795981+00:00",
+  "execution_mode": "SAFE_PLANNING_ONLY",
+  "execute_updates": false,
+  "authoritative_paths": {
+    "python_dir": "C:\\sargawatch\\sargawatch-backend\\python",
+    "datasets": "C:\\sargawatch\\sargawatch-backend\\python\\datasets",
+    "processed_data": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data"
+  },
+  "legacy_paths": {
+    "datasets": "C:\\sargawatch\\sargawatch-backend\\datasets",
+    "processed_data": "C:\\sargawatch\\sargawatch-backend\\processed_data"
+  },
+  "scientific_policy": {
+    "use_real_source_observations_only": true,
+    "no_synthetic_values": true,
+    "no_imputation": true,
+    "no_interpolation": true,
+    "no_temporal_interpolation": true,
+    "no_spatial_interpolation": true,
+    "no_resampling": true,
+    "no_spatial_averaging": true,
+    "no_fabricated_observations": true,
+    "no_fabricated_dates": true,
+    "no_fabricated_coordinates": true,
+    "no_fabricated_labels": true,
+    "preserve_source_coordinates": true,
+    "preserve_source_labels": true,
+    "preserve_native_source_grid": true
+  },
+  "date_selection_policy": {
+    "source": [
+      "Step1B observation status",
+      "NetCDF time coordinate",
+      "NetCDF explicit time variable",
+      "NetCDF CF time variable",
+      "NetCDF explicit observation metadata",
+      "NetCDF time coverage",
+      "CSV observation columns",
+      "recognized MODIS filename observation timestamp"
+    ],
+    "local": [
+      "authoritative processed NetCDF time",
+      "authoritative processed CF time",
+      "authoritative processed observation metadata",
+      "authoritative processed CSV observation columns",
+      "chlorophyll production granule inventory",
+      "chlorophyll processing manifest"
+    ],
+    "excluded": [
+      "file creation time",
+      "file modification time",
+      "download time",
+      "processing time",
+      "script execution time",
+      "filesystem timestamp",
+      "intermediate chlorophyll files",
+      "temporary chlorophyll files"
+    ]
+  },
+  "datasets": {
+    "chlorophyll": {
+      "dataset": "chlorophyll",
+      "source": {
+        "latest": "2026-10-24T10:54:49+00:00",
+        "method": "NETCDF_GLOBAL:date_created:C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261024T091501.L2.OC.NRT.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 1228
+      },
+      "local": {
+        "latest": "2026-10-24T09:14:59.984000+00:00",
+        "method": "CHLOROPHYLL_INVENTORY:C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\chlorophyll_granule_inventory.csv:time_coverage_end",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 161
+      },
+      "validation": {
+        "status": "VALIDATION_RESULT_NOT_RECORDED",
+        "method": null,
+        "file": null,
+        "checked_files": []
+      },
+      "decision": "UPDATE_REQUIRED",
+      "reason": "A newer real source observation exists after the newest local processed observation.",
+      "raw_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20020704_20250228.L3m.CU.CHL.chlor_a.9km.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20250401T065500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T004001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T094000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T094500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T095000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T095501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T100001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T112000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T112500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T113000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T113501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T114001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T130000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T130500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T131000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T131501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260701T234001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T012001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T085501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T090001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T102001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T102501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T103001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T103501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T104001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T115500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T120001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T120501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T121001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T121501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T122001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T133500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260702T134000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260703T092001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260703T092501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260703T093001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260703T093501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260703T094000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260703T105501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260703T111501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260703T112000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260703T123501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260703T124001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260703T124501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260703T125001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260703T125501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260703T214000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260704T101000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260704T114001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260704T114500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260704T115000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260704T115500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260704T131501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260704T132001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260704T132501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260705T013501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260705T091501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260705T103500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260705T121500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260705T122000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260705T122500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260705T123001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260705T123501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260706T003501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260706T112501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260706T113001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260706T113501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260706T125000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260706T125501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260706T130001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260706T130501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260706T131001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260707T115001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260707T115501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260707T120001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260707T120501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260707T121001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260707T133001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260707T133501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260707T134001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260708T015000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260708T111000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260708T123001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260708T123501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260708T124000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260708T124500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260708T125000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260708T141001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T005001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T095000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T095500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T100000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T100501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T101001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T113000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T113500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T114000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T114501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T115001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T131000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T131500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T132000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260709T235001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260710T090501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260710T091001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260710T103001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260710T103501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260710T104001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260710T104501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260710T105001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260710T121001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260710T121501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260710T122001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260710T122501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260710T134500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260710T135001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260711T093001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260711T093501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260711T094001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260711T094501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260711T095000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260711T112001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260711T112501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260711T124501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260711T125001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260711T125501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260711T130001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260711T130501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260712T010500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260712T084500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260712T085001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260712T100501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260712T101001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260712T101500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260712T114501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260712T115001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260712T115500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260712T120000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260712T120500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260712T132501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260712T133001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260712T133501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260713T000501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260713T091501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260713T092001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260713T092501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260713T110501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260713T122001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260713T123500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260713T124001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260713T140001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260713T140500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260714T094501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260714T095001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260715T090001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260724T075500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260802T235500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260804T235500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260807T010001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260810T090501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260810T135000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260810T211001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260813T123500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260813T124000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260813T124501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260813T140001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260813T140501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260814T114001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260814T114501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260814T131000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260814T131501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260814T132001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260814T202501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260815T134501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260822T081500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260828T122500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260828T134001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260828T134501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260828T135001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260829T125500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260829T130000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260829T142001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260830T070501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260831T072501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260901T080501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260902T071000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260903T074000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260903T124501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260903T125001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260903T125501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260903T141500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260905T072501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260905T135501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260906T075500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260910T071500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260911T075000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260911T125501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260911T130001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260911T130501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260913T110000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260913T110500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260913T123501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260913T124001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260913T140001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260913T140501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260914T131000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260914T131500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260914T132000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260915T071001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260915T122001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260915T134000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260915T134500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260918T072500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260919T130500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260919T131001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260919T131501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260921T074001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260922T081501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260923T072001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20260927T081000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261004T074001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261006T073001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T000001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T000500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T001005.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T001500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T002001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T002501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T010000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T010500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T011001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T011501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T130501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T131001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T131501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T132001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261020T132501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261024T073001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261024T073501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261024T074001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261024T091001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261024T091501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261024T092001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261024T092501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\chlorophyll\\AQUA_MODIS.20261024T093001.L2.OC.NRT.nc"
+      ],
+      "processed_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\chlorophyll_clean.csv"
+      ],
+      "paths": {
+        "canonical_python_dir": "C:\\sargawatch\\sargawatch-backend\\python",
+        "canonical_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\python\\datasets",
+        "canonical_processed_dir": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data",
+        "legacy_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\datasets",
+        "legacy_processed_dir": "C:\\sargawatch\\sargawatch-backend\\processed_data"
+      },
+      "scripts": {
+        "downloader": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\download_chlorophyll_target.py"
+        },
+        "processor": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\process_chlorophyll.py"
+        },
+        "validator": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\validate_chlorophyll.py"
+        }
+      },
+      "pipeline_readiness": {
+        "ready": true,
+        "missing_scripts": []
+      },
+      "execution": {
+        "decision_allows_update": true,
+        "pipeline_ready": true,
+        "execute_updates": false,
+        "allowed": false
+      },
+      "scientific_safety": {
+        "synthetic_values": false,
+        "imputation": false,
+        "interpolation": false,
+        "temporal_interpolation": false,
+        "spatial_interpolation": false,
+        "resampling": false,
+        "spatial_averaging": false,
+        "fabricated_observations": false,
+        "fabricated_dates": false,
+        "fabricated_coordinates": false,
+        "fabricated_labels": false,
+        "coordinate_modification": false,
+        "label_modification": false
+      }
+    },
+    "sst": {
+      "dataset": "sst",
+      "source": {
+        "latest": "2026-10-22T12:00:00+00:00",
+        "method": "CSV_COLUMN:time:C:\\sargawatch\\sargawatch-backend\\python\\datasets\\sst\\sst_2026-10-22.csv",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 520806
+      },
+      "local": {
+        "latest": "2026-10-22T12:00:00+00:00",
+        "method": "SST_LOCAL_CSV:C:\\sargawatch\\sargawatch-backend\\python\\datasets\\sst\\sst_2026-10-22.csv:CSV_COLUMN:time:C:\\sargawatch\\sargawatch-backend\\python\\datasets\\sst\\sst_2026-10-22.csv",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 520805
+      },
+      "validation": {
+        "status": "VALIDATION_RESULT_NOT_RECORDED",
+        "method": null,
+        "file": null,
+        "checked_files": []
+      },
+      "decision": "ALREADY_CURRENT",
+      "reason": "Latest real source observation matches the newest local processed observation.",
+      "raw_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\sst\\sst.day.mean.2026.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\sst\\sst_2026-09-04.csv",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\sst\\sst_2026-09-14.csv",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\sst\\sst_2026-10-16.csv",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\sst\\sst_2026-10-18.csv",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\sst\\sst_2026-10-19.csv",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\sst\\sst_2026-10-22.csv",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\sst\\sst_clean.csv"
+      ],
+      "processed_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_sst_processed.nc"
+      ],
+      "paths": {
+        "canonical_python_dir": "C:\\sargawatch\\sargawatch-backend\\python",
+        "canonical_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\python\\datasets",
+        "canonical_processed_dir": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data",
+        "legacy_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\datasets",
+        "legacy_processed_dir": "C:\\sargawatch\\sargawatch-backend\\processed_data"
+      },
+      "scripts": {
+        "downloader": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\download_sst_latest.py"
+        },
+        "processor": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\process_sst.py"
+        },
+        "validator": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\validate_sst_step42.py"
+        }
+      },
+      "pipeline_readiness": {
+        "ready": true,
+        "missing_scripts": []
+      },
+      "execution": {
+        "decision_allows_update": false,
+        "pipeline_ready": true,
+        "execute_updates": false,
+        "allowed": false
+      },
+      "scientific_safety": {
+        "synthetic_values": false,
+        "imputation": false,
+        "interpolation": false,
+        "temporal_interpolation": false,
+        "spatial_interpolation": false,
+        "resampling": false,
+        "spatial_averaging": false,
+        "fabricated_observations": false,
+        "fabricated_dates": false,
+        "fabricated_coordinates": false,
+        "fabricated_labels": false,
+        "coordinate_modification": false,
+        "label_modification": false
+      }
+    },
+    "currents": {
+      "dataset": "currents",
+      "source": {
+        "latest": "2026-09-15T00:00:00+00:00",
+        "method": "NETCDF_TIME_COORDINATE:time:C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_latest.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 83
+      },
+      "local": {
+        "latest": "2026-09-15T00:00:00+00:00",
+        "method": "NETCDF_TIME_COORDINATE:time:C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_currents_processed.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 2
+      },
+      "validation": {
+        "status": "VALIDATION_RESULT_NOT_RECORDED",
+        "method": null,
+        "file": null,
+        "checked_files": []
+      },
+      "decision": "ALREADY_CURRENT",
+      "reason": "Latest real source observation matches the newest local processed observation.",
+      "raw_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(1).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(10).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(11).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(12).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(13).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(14).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(15).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(16).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(17).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(18).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(2).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(3).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(4).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(5).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(6).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(7).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(8).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_(9).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_latest.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_latest.nc.download.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_latest.nc.download_(1).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_latest.nc.download_(2).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\indian_ocean_currents_latest.nc.download_(3).nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\test_currents.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\currents\\test_currents_2.nc"
+      ],
+      "processed_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_currents_processed.nc"
+      ],
+      "paths": {
+        "canonical_python_dir": "C:\\sargawatch\\sargawatch-backend\\python",
+        "canonical_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\python\\datasets",
+        "canonical_processed_dir": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data",
+        "legacy_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\datasets",
+        "legacy_processed_dir": "C:\\sargawatch\\sargawatch-backend\\processed_data"
+      },
+      "scripts": {
+        "downloader": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\download_currents.py"
+        },
+        "processor": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\process_currents.py"
+        },
+        "validator": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\validate_currents.py"
+        }
+      },
+      "pipeline_readiness": {
+        "ready": true,
+        "missing_scripts": []
+      },
+      "execution": {
+        "decision_allows_update": false,
+        "pipeline_ready": true,
+        "execute_updates": false,
+        "allowed": false
+      },
+      "scientific_safety": {
+        "synthetic_values": false,
+        "imputation": false,
+        "interpolation": false,
+        "temporal_interpolation": false,
+        "spatial_interpolation": false,
+        "resampling": false,
+        "spatial_averaging": false,
+        "fabricated_observations": false,
+        "fabricated_dates": false,
+        "fabricated_coordinates": false,
+        "fabricated_labels": false,
+        "coordinate_modification": false,
+        "label_modification": false
+      }
+    },
+    "ssh": {
+      "dataset": "ssh",
+      "source": {
+        "latest": "2026-06-23T00:00:00+00:00",
+        "method": "NETCDF_TIME_COORDINATE:time:C:\\sargawatch\\sargawatch-backend\\python\\datasets\\ssh\\indian_ocean_ssh.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 8
+      },
+      "local": {
+        "latest": "2026-06-23T00:00:00+00:00",
+        "method": "NETCDF_TIME_COORDINATE:time:C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_ssh_processed.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 3
+      },
+      "validation": {
+        "status": "VALIDATION_RESULT_NOT_RECORDED",
+        "method": null,
+        "file": null,
+        "checked_files": []
+      },
+      "decision": "ALREADY_CURRENT",
+      "reason": "Latest real source observation matches the newest local processed observation.",
+      "raw_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\ssh\\indian_ocean_ssh.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\ssh\\indian_ocean_ssh_download.nc"
+      ],
+      "processed_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_ssh_processed.nc"
+      ],
+      "paths": {
+        "canonical_python_dir": "C:\\sargawatch\\sargawatch-backend\\python",
+        "canonical_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\python\\datasets",
+        "canonical_processed_dir": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data",
+        "legacy_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\datasets",
+        "legacy_processed_dir": "C:\\sargawatch\\sargawatch-backend\\processed_data"
+      },
+      "scripts": {
+        "downloader": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\download_ssh.py"
+        },
+        "processor": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\process_ssh.py"
+        },
+        "validator": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\validate_ssh.py"
+        }
+      },
+      "pipeline_readiness": {
+        "ready": true,
+        "missing_scripts": []
+      },
+      "execution": {
+        "decision_allows_update": false,
+        "pipeline_ready": true,
+        "execute_updates": false,
+        "allowed": false
+      },
+      "scientific_safety": {
+        "synthetic_values": false,
+        "imputation": false,
+        "interpolation": false,
+        "temporal_interpolation": false,
+        "spatial_interpolation": false,
+        "resampling": false,
+        "spatial_averaging": false,
+        "fabricated_observations": false,
+        "fabricated_dates": false,
+        "fabricated_coordinates": false,
+        "fabricated_labels": false,
+        "coordinate_modification": false,
+        "label_modification": false
+      }
+    },
+    "salinity": {
+      "dataset": "salinity",
+      "source": {
+        "latest": "2026-06-23T00:00:00+00:00",
+        "method": "NETCDF_TIME_COORDINATE:time:C:\\sargawatch\\sargawatch-backend\\python\\datasets\\salinity\\indian_ocean_salinity.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 4
+      },
+      "local": {
+        "latest": "2026-06-23T00:00:00+00:00",
+        "method": "NETCDF_GLOBAL:observation_date:C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_salinity_processed.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 1
+      },
+      "validation": {
+        "status": "VALIDATION_RESULT_NOT_RECORDED",
+        "method": null,
+        "file": null,
+        "checked_files": []
+      },
+      "decision": "ALREADY_CURRENT",
+      "reason": "Latest real source observation matches the newest local processed observation.",
+      "raw_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\salinity\\indian_ocean_salinity.nc"
+      ],
+      "processed_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_salinity_processed.nc"
+      ],
+      "paths": {
+        "canonical_python_dir": "C:\\sargawatch\\sargawatch-backend\\python",
+        "canonical_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\python\\datasets",
+        "canonical_processed_dir": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data",
+        "legacy_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\datasets",
+        "legacy_processed_dir": "C:\\sargawatch\\sargawatch-backend\\processed_data"
+      },
+      "scripts": {
+        "downloader": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\download_salinity.py"
+        },
+        "processor": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\process_salinity.py"
+        },
+        "validator": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\validate_salinity.py"
+        }
+      },
+      "pipeline_readiness": {
+        "ready": true,
+        "missing_scripts": []
+      },
+      "execution": {
+        "decision_allows_update": false,
+        "pipeline_ready": true,
+        "execute_updates": false,
+        "allowed": false
+      },
+      "scientific_safety": {
+        "synthetic_values": false,
+        "imputation": false,
+        "interpolation": false,
+        "temporal_interpolation": false,
+        "spatial_interpolation": false,
+        "resampling": false,
+        "spatial_averaging": false,
+        "fabricated_observations": false,
+        "fabricated_dates": false,
+        "fabricated_coordinates": false,
+        "fabricated_labels": false,
+        "coordinate_modification": false,
+        "label_modification": false
+      }
+    },
+    "wind": {
+      "dataset": "wind",
+      "source": {
+        "latest": "2026-09-10T00:00:00+00:00",
+        "method": "NETCDF_TIME_COORDINATE:time:C:\\sargawatch\\sargawatch-backend\\python\\datasets\\wind\\indian_ocean_wind.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 20
+      },
+      "local": {
+        "latest": "2026-09-10T00:00:00+00:00",
+        "method": "NETCDF_GLOBAL:observation_date:C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_wind_processed.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 2
+      },
+      "validation": {
+        "status": "VALIDATION_RESULT_NOT_RECORDED",
+        "method": null,
+        "file": null,
+        "checked_files": []
+      },
+      "decision": "ALREADY_CURRENT",
+      "reason": "Latest real source observation matches the newest local processed observation.",
+      "raw_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\wind\\indian_ocean_wind.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\wind\\indian_ocean_wind_(1).nc"
+      ],
+      "processed_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_wind_processed.nc"
+      ],
+      "paths": {
+        "canonical_python_dir": "C:\\sargawatch\\sargawatch-backend\\python",
+        "canonical_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\python\\datasets",
+        "canonical_processed_dir": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data",
+        "legacy_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\datasets",
+        "legacy_processed_dir": "C:\\sargawatch\\sargawatch-backend\\processed_data"
+      },
+      "scripts": {
+        "downloader": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\download_wind_safe.py"
+        },
+        "processor": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\process_wind.py"
+        },
+        "validator": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\validate_wind.py"
+        }
+      },
+      "pipeline_readiness": {
+        "ready": true,
+        "missing_scripts": []
+      },
+      "execution": {
+        "decision_allows_update": false,
+        "pipeline_ready": true,
+        "execute_updates": false,
+        "allowed": false
+      },
+      "scientific_safety": {
+        "synthetic_values": false,
+        "imputation": false,
+        "interpolation": false,
+        "temporal_interpolation": false,
+        "spatial_interpolation": false,
+        "resampling": false,
+        "spatial_averaging": false,
+        "fabricated_observations": false,
+        "fabricated_dates": false,
+        "fabricated_coordinates": false,
+        "fabricated_labels": false,
+        "coordinate_modification": false,
+        "label_modification": false
+      }
+    },
+    "waves": {
+      "dataset": "waves",
+      "source": {
+        "latest": "2026-05-31T21:00:00+00:00",
+        "method": "NETCDF_TIME_COORDINATE:time:C:\\sargawatch\\sargawatch-backend\\python\\datasets\\waves\\indian_ocean_wave_height.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 10
+      },
+      "local": {
+        "latest": "2026-05-31T21:00:00+00:00",
+        "method": "NETCDF_TIME_COORDINATE:time:C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_wave_height_processed.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 2
+      },
+      "validation": {
+        "status": "VALIDATION_RESULT_NOT_RECORDED",
+        "method": null,
+        "file": null,
+        "checked_files": []
+      },
+      "decision": "ALREADY_CURRENT",
+      "reason": "Latest real source observation matches the newest local processed observation.",
+      "raw_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\waves\\indian_ocean_wave_height.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\waves\\indian_ocean_wave_height_(1).nc"
+      ],
+      "processed_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_wave_height_processed.nc"
+      ],
+      "paths": {
+        "canonical_python_dir": "C:\\sargawatch\\sargawatch-backend\\python",
+        "canonical_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\python\\datasets",
+        "canonical_processed_dir": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data",
+        "legacy_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\datasets",
+        "legacy_processed_dir": "C:\\sargawatch\\sargawatch-backend\\processed_data"
+      },
+      "scripts": {
+        "downloader": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\download_wave.py"
+        },
+        "processor": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\process_wave.py"
+        },
+        "validator": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\validate_wave.py"
+        }
+      },
+      "pipeline_readiness": {
+        "ready": true,
+        "missing_scripts": []
+      },
+      "execution": {
+        "decision_allows_update": false,
+        "pipeline_ready": true,
+        "execute_updates": false,
+        "allowed": false
+      },
+      "scientific_safety": {
+        "synthetic_values": false,
+        "imputation": false,
+        "interpolation": false,
+        "temporal_interpolation": false,
+        "spatial_interpolation": false,
+        "resampling": false,
+        "spatial_averaging": false,
+        "fabricated_observations": false,
+        "fabricated_dates": false,
+        "fabricated_coordinates": false,
+        "fabricated_labels": false,
+        "coordinate_modification": false,
+        "label_modification": false
+      }
+    },
+    "nutrients": {
+      "dataset": "nutrients",
+      "source": {
+        "latest": "2026-09-06T00:00:00+00:00",
+        "method": "NETCDF_TIME_COORDINATE:time:C:\\sargawatch\\sargawatch-backend\\python\\datasets\\nutrients\\indian_ocean_nutrients.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 1
+      },
+      "local": {
+        "latest": "2026-09-06T00:00:00+00:00",
+        "method": "NETCDF_GLOBAL:source_observation_time:C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_nutrients_processed.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 2
+      },
+      "validation": {
+        "status": "VALIDATION_RESULT_NOT_RECORDED",
+        "method": null,
+        "file": null,
+        "checked_files": []
+      },
+      "decision": "ALREADY_CURRENT",
+      "reason": "Latest real source observation matches the newest local processed observation.",
+      "raw_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\nutrients\\indian_ocean_nutrients.nc"
+      ],
+      "processed_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_nutrients_processed.nc"
+      ],
+      "paths": {
+        "canonical_python_dir": "C:\\sargawatch\\sargawatch-backend\\python",
+        "canonical_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\python\\datasets",
+        "canonical_processed_dir": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data",
+        "legacy_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\datasets",
+        "legacy_processed_dir": "C:\\sargawatch\\sargawatch-backend\\processed_data"
+      },
+      "scripts": {
+        "downloader": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\download_nutrients.py"
+        },
+        "processor": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\build_step23_process_nutrients.py"
+        },
+        "validator": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\validate_nutrients_h5.py"
+        }
+      },
+      "pipeline_readiness": {
+        "ready": true,
+        "missing_scripts": []
+      },
+      "execution": {
+        "decision_allows_update": false,
+        "pipeline_ready": true,
+        "execute_updates": false,
+        "allowed": false
+      },
+      "scientific_safety": {
+        "synthetic_values": false,
+        "imputation": false,
+        "interpolation": false,
+        "temporal_interpolation": false,
+        "spatial_interpolation": false,
+        "resampling": false,
+        "spatial_averaging": false,
+        "fabricated_observations": false,
+        "fabricated_dates": false,
+        "fabricated_coordinates": false,
+        "fabricated_labels": false,
+        "coordinate_modification": false,
+        "label_modification": false
+      }
+    },
+    "eddy": {
+      "dataset": "eddy",
+      "source": {
+        "latest": "2026-06-23T00:00:00+00:00",
+        "method": "NETCDF_TIME_COORDINATE:time:C:\\sargawatch\\sargawatch-backend\\python\\datasets\\eddy\\indian_ocean_eddy_sla.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 4
+      },
+      "local": {
+        "latest": "2026-06-23T00:00:00+00:00",
+        "method": "NETCDF_TIME_COORDINATE:source_time:C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_eddy_processed.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 1
+      },
+      "validation": {
+        "status": "VALIDATION_RESULT_NOT_RECORDED",
+        "method": null,
+        "file": null,
+        "checked_files": []
+      },
+      "decision": "ALREADY_CURRENT",
+      "reason": "Latest real source observation matches the newest local processed observation.",
+      "raw_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\eddy\\indian_ocean_eddy_sla.nc"
+      ],
+      "processed_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_eddy_processed.nc"
+      ],
+      "paths": {
+        "canonical_python_dir": "C:\\sargawatch\\sargawatch-backend\\python",
+        "canonical_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\python\\datasets",
+        "canonical_processed_dir": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data",
+        "legacy_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\datasets",
+        "legacy_processed_dir": "C:\\sargawatch\\sargawatch-backend\\processed_data"
+      },
+      "scripts": {
+        "downloader": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\download_eddy.py"
+        },
+        "processor": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\process_eddy.py"
+        },
+        "validator": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\validate_eddy.py"
+        }
+      },
+      "pipeline_readiness": {
+        "ready": true,
+        "missing_scripts": []
+      },
+      "execution": {
+        "decision_allows_update": false,
+        "pipeline_ready": true,
+        "execute_updates": false,
+        "allowed": false
+      },
+      "scientific_safety": {
+        "synthetic_values": false,
+        "imputation": false,
+        "interpolation": false,
+        "temporal_interpolation": false,
+        "spatial_interpolation": false,
+        "resampling": false,
+        "spatial_averaging": false,
+        "fabricated_observations": false,
+        "fabricated_dates": false,
+        "fabricated_coordinates": false,
+        "fabricated_labels": false,
+        "coordinate_modification": false,
+        "label_modification": false
+      }
+    },
+    "turbidity": {
+      "dataset": "turbidity",
+      "source": {
+        "latest": "2026-09-15T15:21:58+00:00",
+        "method": "NETCDF_GLOBAL:date_created:C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T134000.L2.OC.NRT.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 920
+      },
+      "local": {
+        "latest": "2026-09-13T00:00:00+00:00",
+        "method": "NETCDF_VARIABLE:observation_date:C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_turbidity_processed.nc",
+        "status": "OK",
+        "future_rejected": [],
+        "evidence_count": 2
+      },
+      "validation": {
+        "status": "VALIDATION_RESULT_NOT_RECORDED",
+        "method": null,
+        "file": null,
+        "checked_files": []
+      },
+      "decision": "UPDATE_REQUIRED",
+      "reason": "A newer real source observation exists after the newest local processed observation.",
+      "raw_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260813T123000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260813T123500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260813T124000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260813T140501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T064001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T064501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T080500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T081001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T081501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T082001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T082501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T094500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T095001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T095501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T100001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T100501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T112500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T113001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T113501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T114001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T130000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T130500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T131000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T131501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260814T132001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T070501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T071001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T071501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T072001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T072501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T084501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T085001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T085501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T090001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T090501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T102501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T103001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T103501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T104001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T120001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T120501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T121001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T121501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T122001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T134001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260815T134501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260904T101501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260904T113501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260904T114001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260904T114501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260904T115001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260904T115501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260904T131501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260904T132001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260904T132501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260904T133001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T072001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T072501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T073000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T073500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T074000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T085501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T090001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T090501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T091000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T091500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T103501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T104001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T104501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T105000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T105500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T121501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T122001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T122501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T123000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T123500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260905T135501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T063501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T064001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T075500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T080000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T080500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T081001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T081501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T093500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T094000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T094500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T095000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T095501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T111501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T112000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T112500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T113000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260906T113501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260911T112501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260911T124500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260911T125000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260911T125501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260911T130001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260911T130501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T070001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T070501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T071001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T083001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T083501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T084001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T084501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T085001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T100501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T101001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T101501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T102001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T102501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T114501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T115001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T115501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T120001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T120501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T132501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T133001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260912T133501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T073001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T073501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T074000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T074500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T090501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T091001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T091501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T092000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T092500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T104501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T105001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T105501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T110000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T110500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T122501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T123001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T123501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T124001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T140001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260913T140501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T064001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T064501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T080500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T081000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T081500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T082000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T082501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T094500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T095000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T095500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T100000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T100501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T112501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T113000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T113500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T114000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T130001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T130501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T131000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T131500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260914T132000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T070500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T071001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T071501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T072001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T072501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T084500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T085001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T085501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T090001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T090501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T102000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T102500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T103001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T103501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T104001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T120000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T120500.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T121001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T121501.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T122001.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T134000.L2.OC.NRT.nc",
+        "C:\\sargawatch\\sargawatch-backend\\python\\datasets\\turbidity\\AQUA_MODIS.20260915T134500.L2.OC.NRT.nc"
+      ],
+      "processed_files": [
+        "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_turbidity_processed.nc"
+      ],
+      "paths": {
+        "canonical_python_dir": "C:\\sargawatch\\sargawatch-backend\\python",
+        "canonical_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\python\\datasets",
+        "canonical_processed_dir": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data",
+        "legacy_dataset_dir": "C:\\sargawatch\\sargawatch-backend\\datasets",
+        "legacy_processed_dir": "C:\\sargawatch\\sargawatch-backend\\processed_data"
+      },
+      "scripts": {
+        "downloader": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\download_turbidity.py"
+        },
+        "processor": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\process_turbidity.py"
+        },
+        "validator": {
+          "exists": true,
+          "path": "C:\\sargawatch\\sargawatch-backend\\python\\validate_turbidity.py"
+        }
+      },
+      "pipeline_readiness": {
+        "ready": true,
+        "missing_scripts": []
+      },
+      "execution": {
+        "decision_allows_update": true,
+        "pipeline_ready": true,
+        "execute_updates": false,
+        "allowed": false
+      },
+      "scientific_safety": {
+        "synthetic_values": false,
+        "imputation": false,
+        "interpolation": false,
+        "temporal_interpolation": false,
+        "spatial_interpolation": false,
+        "resampling": false,
+        "spatial_averaging": false,
+        "fabricated_observations": false,
+        "fabricated_dates": false,
+        "fabricated_coordinates": false,
+        "fabricated_labels": false,
+        "coordinate_modification": false,
+        "label_modification": false
+      }
+    }
+  },
+  "summary": {
+    "newer_source_available": [
+      "chlorophyll",
+      "turbidity"
+    ],
+    "already_current": [
+      "sst",
+      "currents",
+      "ssh",
+      "salinity",
+      "wind",
+      "waves",
+      "nutrients",
+      "eddy"
+    ],
+    "local_newer_than_source": [],
+    "local_date_check_required": [],
+    "source_date_unavailable": [],
+    "future_source_rejected": [],
+    "validation_status_known": [],
+    "validation_status_not_recorded": [
+      "chlorophyll",
+      "sst",
+      "currents",
+      "ssh",
+      "salinity",
+      "wind",
+      "waves",
+      "nutrients",
+      "eddy",
+      "turbidity"
+    ]
+  },
+  "execution_results": [],
+  "status": "STEP42_PLANNING_COMPLETE"
+}

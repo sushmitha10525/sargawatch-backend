@@ -1,0 +1,89 @@
+{
+    "sst": {
+        "name": "Sea Surface Temperature",
+        "local_file": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_sst_processed.nc",
+        "local_status": "available",
+        "local_observation_date": "2026-10-22 12:00:00+00:00",
+        "source_status": "UP_TO_DATE",
+        "latest_source_observation_date": null,
+        "update_status": "UP_TO_DATE",
+        "checked_at": "2026-10-24T12:03:13+00:00",
+        "source": "NOAA OISST v2.1",
+        "valid_observation_count": 56639,
+        "synthetic_values": false,
+        "imputation": false,
+        "interpolation": false,
+        "spatial_averaging": false,
+        "resampling": false
+    },
+    "currents": {
+        "name": "Ocean Currents",
+        "local_file": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_currents_processed.nc",
+        "local_status": "available",
+        "local_observation_date": "2026-09-06",
+        "source_status": "NOT_CONNECTED_YET",
+        "latest_source_observation_date": null,
+        "update_status": "SOURCE_CHECK_PENDING",
+        "checked_at": "2026-09-12T03:40:21.974592+00:00"
+    },
+    "ssh": {
+        "name": "Sea Surface Height",
+        "local_file": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_ssh_processed.nc",
+        "local_status": "available",
+        "local_observation_date": "2026-06-23",
+        "source_status": "NOT_CONNECTED_YET",
+        "latest_source_observation_date": null,
+        "update_status": "SOURCE_CHECK_PENDING",
+        "checked_at": "2026-09-12T03:40:21.994673+00:00"
+    },
+    "salinity": {
+        "name": "Salinity",
+        "local_file": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_salinity_processed.nc",
+        "local_status": "available",
+        "local_observation_date": "2026-06-23",
+        "source_status": "NOT_CONNECTED_YET",
+        "latest_source_observation_date": null,
+        "update_status": "SOURCE_CHECK_PENDING",
+        "checked_at": "2026-09-12T03:40:22.015877+00:00"
+    },
+    "wind": {
+        "name": "Wind",
+        "local_file": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_wind_processed.nc",
+        "local_status": "available",
+        "local_observation_date": "2026-07-27",
+        "source_status": "NOT_CONNECTED_YET",
+        "latest_source_observation_date": null,
+        "update_status": "SOURCE_CHECK_PENDING",
+        "checked_at": "2026-09-12T03:40:22.043029+00:00"
+    },
+    "waves": {
+        "name": "Wave Height",
+        "local_file": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_wave_height_processed.nc",
+        "local_status": "available",
+        "local_observation_date": "2026-05-31",
+        "source_status": "NOT_CONNECTED_YET",
+        "latest_source_observation_date": null,
+        "update_status": "SOURCE_CHECK_PENDING",
+        "checked_at": "2026-09-12T03:40:22.059092+00:00"
+    },
+    "nutrients": {
+        "name": "Nutrients",
+        "local_file": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_nutrients_processed.nc",
+        "local_status": "available",
+        "local_observation_date": "2026-09-06",
+        "source_status": "NOT_CONNECTED_YET",
+        "latest_source_observation_date": null,
+        "update_status": "SOURCE_CHECK_PENDING",
+        "checked_at": "2026-09-12T03:40:22.074437+00:00"
+    },
+    "eddy": {
+        "name": "Eddy / Circulation Information",
+        "local_file": "C:\\sargawatch\\sargawatch-backend\\python\\processed_data\\indian_ocean_eddy_processed.nc",
+        "local_status": "available",
+        "local_observation_date": "2026-06-23",
+        "source_status": "NOT_CONNECTED_YET",
+        "latest_source_observation_date": null,
+        "update_status": "SOURCE_CHECK_PENDING",
+        "checked_at": "2026-09-12T03:40:22.108577+00:00"
+    }
+}

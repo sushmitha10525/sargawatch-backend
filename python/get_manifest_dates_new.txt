@@ -1,0 +1,119 @@
+﻿def get_manifest_dates():
+
+    candidates = [
+
+        PROCESSED_DIR
+        / "chlorophyll_processing_manifest.json",
+
+        LEGACY_PROCESSED_DIR
+        / "chlorophyll_processing_manifest.json",
+
+    ]
+
+    found = []
+
+    for path in candidates:
+
+        if not path.exists():
+            continue
+
+        try:
+
+            with open(
+                path,
+                "r",
+                encoding="utf-8"
+            ) as f:
+
+                manifest = json.load(f)
+
+            if not isinstance(
+                manifest,
+                dict
+            ):
+                continue
+
+            keys = [
+
+                "latest_observation_time",
+                "latest_observation",
+                "latest_date",
+                "observation_date",
+                "observation_time",
+
+            ]
+
+            for key in keys:
+
+                dt = parse_datetime(
+                    manifest.get(key)
+                )
+
+                if dt is not None:
+
+                    found.append(
+                        (
+                            dt,
+                            f"CHLOROPHYLL_MANIFEST:{path}:{key}"
+                        )
+                    )
+
+        except Exception:
+            continue
+
+    # --------------------------------------------------------
+    # CHLOROPHYLL GRANULE INVENTORY
+    # --------------------------------------------------------
+    inventory_candidates = [
+
+        PROCESSED_DIR
+        / "chlorophyll_granule_inventory.csv",
+
+        LEGACY_PROCESSED_DIR
+        / "chlorophyll_granule_inventory.csv",
+
+    ]
+
+    for inventory_path in inventory_candidates:
+
+        if not inventory_path.exists():
+            continue
+
+        try:
+
+            import csv
+
+            with open(
+                inventory_path,
+                "r",
+                encoding="utf-8",
+                newline=""
+            ) as f:
+
+                reader = csv.DictReader(f)
+
+                for row in reader:
+
+                    if (
+                        str(row.get("status", "")).strip().upper()
+                        != "SUCCESS"
+                    ):
+                        continue
+
+                    dt = parse_datetime(
+                        row.get("time_coverage_end")
+                    )
+
+                    if dt is not None:
+
+                        found.append(
+                            (
+                                dt,
+                                f"CHLOROPHYLL_INVENTORY:{inventory_path}:time_coverage_end"
+                            )
+                        )
+
+        except Exception:
+            continue
+
+    return found

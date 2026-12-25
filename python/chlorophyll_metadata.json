@@ -1,0 +1,11 @@
+{
+    "dataset": "NASA MODIS Level-2 Chlorophyll-a",
+    "region": "Indian Ocean",
+    "latitude_range": [-40, 30],
+    "longitude_range": [20, 120],
+    "valid_pixels": 303134,
+    "chlorophyll_min": 0.001,
+    "chlorophyll_max": 86.21,
+    "processed_file": "processed_data/chlorophyll_clean.csv",
+    "map_file": "indian_ocean_chlorophyll_map.png"
+}
