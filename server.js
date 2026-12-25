@@ -775,7 +775,11 @@ app.listen(
     "0.0.0.0",
     () => {
 
-        startEnvironmentalApi();
+        if (process.env.RUN_ENVIRONMENT_PIPELINE !== "false") {
+    startEnvironmentalApi();
+} else {
+    console.log("[ENVIRONMENT] FastAPI startup skipped by deployment configuration.");
+}
 
         console.log("");
 
